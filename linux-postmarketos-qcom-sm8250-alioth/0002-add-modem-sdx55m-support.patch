@@ -1795,7 +1795,7 @@
  static int qcom_pcie_probe(struct platform_device *pdev)
  {
  	struct qcom_pcie_perst *perst, *tmp_perst;
-@@ -2140,6 +2219,8 @@ static int qcom_pcie_probe(struct platfo
+@@ -2319,6 +2398,8 @@ static int qcom_pcie_probe(struct platfo
  	if (pcie->mhi)
  		qcom_pcie_init_debugfs(pcie);
  
@@ -1803,14 +1803,14 @@
 +
  	return 0;
  
- err_phy_exit:
+ err_host_deinit:
 --- a/include/linux/mhi.h	2026-08-29 13:19:00.000000000 +0000
 +++ b/include/linux/mhi.h	2026-10-14 13:00:00.000000000 +0000
 @@ -119,10 +119,12 @@ struct image_info {
   * struct mhi_link_info - BW requirement
-  * target_link_speed - Link speed as defined by TLS bits in LinkControl reg
-  * target_link_width - Link width as defined by NLW bits in LinkStatus reg
-+ * sequence_num - Sequence number of the request, echoed back in the answer
+  * @target_link_speed: Link speed as defined by TLS bits in LinkControl reg
+  * @target_link_width: Link width as defined by NLW bits in LinkStatus reg
++ * @sequence_num: Sequence number of the request, echoed back in the answer
   */
  struct mhi_link_info {
  	unsigned int target_link_speed;
@@ -1849,7 +1849,7 @@
   * @st_worker: State transition worker
   * @hiprio_wq: High priority workqueue for MHI work such as state transitions
   * @state_event: State change event
-@@ -374,6 +381,10 @@ struct mhi_controller_config {
+@@ -377,7 +388,11 @@ struct mhi_controller_config {
   * @index: Index of the MHI controller instance
   * @bounce_buf: Use of bounce buffer
   * @fbc_download: MHI host needs to do complete image transfer (optional)
@@ -1858,6 +1858,7 @@
 + * @poll_events: device does not raise MSI for its event rings, poll them
 + * @ev_poll_work: worker doing that polling
   * @wake_set: Device wakeup set flag
+  * @no_m3: Device doesn't support M3 state
   * @irq_flags: irq flags passed to request_irq (optional)
   * @mru: the default MRU for the MHI device
 @@ -390,6 +401,7 @@ struct mhi_controller {
@@ -1885,7 +1886,7 @@
  	void (*wake_get)(struct mhi_controller *mhi_cntrl, bool override);
  	void (*wake_put)(struct mhi_controller *mhi_cntrl, bool override);
  	void (*wake_toggle)(struct mhi_controller *mhi_cntrl);
-@@ -459,6 +475,9 @@ struct mhi_controller {
+@@ -463,7 +479,10 @@ struct mhi_controller {
  	int index;
  	bool bounce_buf;
  	bool fbc_download;
@@ -1893,6 +1894,7 @@
 +	bool poll_events;
 +	struct delayed_work ev_poll_work;
  	bool wake_set;
+ 	bool no_m3;
  	unsigned long irq_flags;
  	u32 mru;
 @@ -668,6 +687,12 @@ void mhi_unprepare_after_power_down(stru
