@@ -5,7 +5,7 @@
 _flavor="postmarketos-qcom-sm8250-alioth"
 pkgname=linux-$_flavor
 pkgver=7.3.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Mainline kernel fork for SM8250"
 arch="aarch64"
 _carch="arm64"
@@ -78,7 +78,7 @@ package() {
 }
 sha512sums="
 a8f05618a6e3dca7972c2367901771279ef323b1c4b87f74fc2f9faef5934fe68d8e86c149296cefc340cbdc9af15e34a8283d92da71e1887efb6bac4bb6010c  linux-postmarketos-qcom-sm8250-sm8250-7.3.0.tar.gz
-167a74a6cf7baf9955d5f50e2a3afd8150e0d7a39dcc7f6139ed2877c8a163b4324b22330218eede1733fd0da68ff28d32195ea1b4a76088fee6628365416277  config-postmarketos-qcom-sm8250-alioth.aarch64
+8ec38d2bd7430337f81e686d3e120f24ba4d06ccfa553efea3c9838262bc12bb283fb66369906f39f9b8667accab13ca46c5c3378c297844fbc57d79226cd415  config-postmarketos-qcom-sm8250-alioth.aarch64
 e77affc8919ced18b6178715c4a64808c241c2f63393ed63d15b522dc2aa7b77acb879a06ebba1a61085964b4a636adbcbbee9d3a19fef59da6796cb7a13f27e  0001-Added-POCO-F3-dts-panel-and-touchscreen-drivers.patch
 c78629abeb2c673d4ec7287f2563d4f90b6ef3d6ff472cbb10483eee9b720d66864e6cceadabd64ff81cc2e012349cb0384ee71013376922d45a6bf2da09bffa  0002-add-modem-sdx55m-support.patch
 "
