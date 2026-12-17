@@ -1,3 +1,13 @@
+# pmaports-alioth - kernel 7.2.0 branch
+
+**Kernel version:** 7.2.0 (`linux-postmarketos-qcom-sm8250-alioth` pkgver)
+
+**Credits:** Original alioth port by [Vitalii Skorkin (@nikroks)](https://github.com/N1kroks), pmaports packaging and SM8250 kernel migration by [Bartek G (@bartek-g)](https://github.com/bartek-g), and SDX55 modem bring-up by [@cancelledbit](https://github.com/cancelledbit) - see "Credits & Acknowledgments" further down. Kernel sources come from the postmarketOS SM8250 fork (tag `sm8250-7.2.0`).
+
+> **How to tell contributions apart:** everything below this banner is preserved by [Sucharek233](https://github.com/Sucharek233) in `pmaports-alioth`. Original contributors are credited above and in the "Credits & Acknowledgments" section at the bottom.
+
+---
+
 # Mainline Linux on Xiaomi Poco F3 (alioth)
 
 Mainline Linux kernel, postmarketOS packages, and Fedora ARM64 (KDE Plasma Mobile) integration for the **Xiaomi Poco F3 / Redmi K40** (codename: `alioth`), powered by Qualcomm Snapdragon 870 / 865 (SM8250).
