@@ -1,10 +1,10 @@
-# pmaports-alioth — kernel 6.15.1 branch
+# pmaports-alioth - kernel 6.15.1 branch
 
 **Kernel version:** 6.15.1 (`linux-postmarketos-qcom-sm8250-alioth` pkgver)
 
-**Credits:** The `device-xiaomi-alioth`, `firmware-xiaomi-alioth` and `linux-postmarketos-qcom-sm8250-alioth` packages on this branch come from [Ayushskull7/pmaports-alioth-new](https://github.com/Ayushskull7/pmaports-alioth-new) at commit [`cad27bda19f58b5e626a505988a1449b824cfc69`](https://github.com/Ayushskull7/pmaports-alioth-new/commit/cad27bda19f58b5e626a505988a1449b824cfc69) — see the import commit on this branch for details.
+**Credits:** The `device-xiaomi-alioth`, `firmware-xiaomi-alioth` and `linux-postmarketos-qcom-sm8250-alioth` packages on this branch come from [Ayushskull7/pmaports-alioth-new](https://github.com/Ayushskull7/pmaports-alioth-new) at commit [`cad27bd`](https://github.com/Ayushskull7/pmaports-alioth-new/commit/cad27bda19f58b5e626a505988a1449b824cfc69) - see the import commit on this branch for details.
 
-> **How to tell contributions apart:** everything in this banner, and everything outside the "Original README" section below, is the part added/maintained by [Sucharek233](https://github.com/Sucharek233) in `pmaports-alioth`. The text under "Original README" is reproduced unchanged from the original Ayushskull7/pmaports-alioth-new README.
+> **How to tell contributions apart:** everything in this banner, and everything outside the "Original README" section below, is the part added/preserved by [Sucharek233](https://github.com/Sucharek233) in `pmaports-alioth`. The text under "Original README" is reproduced unchanged from the original Ayushskull7/pmaports-alioth-new README.
 
 ## Original README:
 
